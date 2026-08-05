@@ -1,0 +1,142 @@
+name: Bug report
+description: Report reproducible incorrect behavior.
+title: "fix: "
+projects:
+  - "kernapp/1"
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is broken?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: App build, environment, branch, or commit SHA
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Android
+        - iOS
+        - Backend
+        - Worker
+        - Database
+        - Import pipeline
+        - Website or documentation
+        - Multiple environments
+    validations:
+      required: true
+
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of kern does this primarily affect?
+      options:
+        - Product
+        - Mobile
+        - Backend
+        - Memory
+        - Vault
+        - Imports
+        - Infrastructure
+        - Design
+        - Site
+        - Documentation
+        - Security
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Proposed priority. The Project field remains authoritative.
+      options:
+        - P0 — Critical
+        - P1 — High
+        - P2 — Normal
+        - P3 — Later
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Effort
+      description: Rough estimate; XL work should normally be split.
+      options:
+        - XS — under two hours
+        - S — about half a day
+        - M — about one day
+        - L — several days
+        - XL — split before implementation
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data_impact
+    attributes:
+      label: Data impact
+      options:
+        - No data impact
+        - Incorrect display only
+        - Incorrect memory or project state
+        - Possible data loss
+        - Possible cross-user or permission issue
+        - Possible Vault or sensitive-data exposure
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics
+      description: |
+        Attach screenshots or logs only after removing prompts, chat content,
+        tokens, email addresses, Vault data, and other personal information.
+
+  - type: checkboxes
+    id: safe_report
+    attributes:
+      label: Safety check
+      options:
+        - label: This report contains no credentials, API keys, private exports, or Vault plaintext.
+          required: true
+        - label: A suspected vulnerability will be reported privately according to SECURITY.md.
+          required: true

@@ -1,0 +1,113 @@
+name: Implementation task
+description: Define a bounded technical, documentation, design, or operational task.
+title: "task: "
+projects:
+  - "kernapp/1"
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What concrete result should exist when this task is done?
+    validations:
+      required: true
+
+  - type: textarea
+    id: work
+    attributes:
+      label: Proposed work
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] Tests pass
+        - [ ] Documentation is updated
+        - [ ] ...
+    validations:
+      required: true
+
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of kern does this primarily affect?
+      options:
+        - Product
+        - Mobile
+        - Backend
+        - Memory
+        - Vault
+        - Imports
+        - Infrastructure
+        - Design
+        - Site
+        - Documentation
+        - Security
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Proposed priority. The Project field remains authoritative.
+      options:
+        - P0 — Critical
+        - P1 — High
+        - P2 — Normal
+        - P3 — Later
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Effort
+      description: Rough estimate; XL work should normally be split.
+      options:
+        - XS — under two hours
+        - S — about half a day
+        - M — about one day
+        - L — several days
+        - XL — split before implementation
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: release
+    attributes:
+      label: Release
+      options:
+        - Summer MVP
+        - Post-MVP
+        - Someday
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Technical notes and constraints
+      description: Link relevant architecture documents or ADRs.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The task is small enough for one focused pull request.
+          required: true
+        - label: Schema changes will include a migration.
+        - label: Memory-behavior changes will include or update an evaluation.
+        - label: Privacy or security implications have been identified.

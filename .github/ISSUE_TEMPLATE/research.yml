@@ -1,0 +1,114 @@
+name: Research or decision
+description: Time-box an open question and produce an explicit recommendation.
+title: "research: "
+projects:
+  - "kernapp/1"
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Decision or research question
+      description: What exact question must be answered?
+    validations:
+      required: true
+
+  - type: textarea
+    id: why_now
+    attributes:
+      label: Why now?
+      description: Which upcoming decision or implementation depends on this?
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options to compare
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Evaluation criteria
+      placeholder: Security, privacy, complexity, cost, latency, maintainability...
+    validations:
+      required: true
+
+  - type: input
+    id: timebox
+    attributes:
+      label: Time-box
+      placeholder: e.g. 4 hours or 1 day
+    validations:
+      required: true
+
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of kern does this primarily affect?
+      options:
+        - Product
+        - Mobile
+        - Backend
+        - Memory
+        - Vault
+        - Imports
+        - Infrastructure
+        - Design
+        - Site
+        - Documentation
+        - Security
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Proposed priority. The Project field remains authoritative.
+      options:
+        - P0 — Critical
+        - P1 — High
+        - P2 — Normal
+        - P3 — Later
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Effort
+      description: Rough estimate; XL work should normally be split.
+      options:
+        - XS — under two hours
+        - S — about half a day
+        - M — about one day
+        - L — several days
+        - XL — split before implementation
+      default: 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Required deliverable
+      description: |
+        State where the result will be documented: issue comment, ADR, benchmark,
+        prototype, or another document.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: finish
+    attributes:
+      label: Completion rule
+      options:
+        - label: The result will end with one recommendation and its trade-offs.
+          required: true

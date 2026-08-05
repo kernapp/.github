@@ -1,0 +1,124 @@
+name: Feature proposal
+description: Propose a user-facing capability or meaningful product change.
+title: "feat: "
+projects:
+  - "kernapp/1"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem and the smallest valuable outcome. Avoid
+        prescribing an implementation before the problem is clear.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: What problem does the user have, and in which situation?
+      placeholder: A user starts a new project chat but has to repeat prior decisions...
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What should become possible after this is complete?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable, testable completion criteria.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: non_goals
+    attributes:
+      label: Non-goals
+      description: What is deliberately outside this issue?
+
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of kern does this primarily affect?
+      options:
+        - Product
+        - Mobile
+        - Backend
+        - Memory
+        - Vault
+        - Imports
+        - Infrastructure
+        - Design
+        - Site
+        - Documentation
+        - Security
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Proposed priority. The Project field remains authoritative.
+      options:
+        - P0 — Critical
+        - P1 — High
+        - P2 — Normal
+        - P3 — Later
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Effort
+      description: Rough estimate; XL work should normally be split.
+      options:
+        - XS — under two hours
+        - S — about half a day
+        - M — about one day
+        - L — several days
+        - XL — split before implementation
+      default: 2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: privacy
+    attributes:
+      label: Privacy and security impact
+      options:
+        - None expected
+        - Stores or processes new personal data
+        - Changes permissions or access control
+        - Changes Vault behavior
+        - Requires security review
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and related work
+      description: Link related issues, ADRs, designs, or pull requests.
+
+  - type: checkboxes
+    id: readiness
+    attributes:
+      label: Readiness
+      options:
+        - label: The issue describes a user outcome rather than only an implementation idea.
+          required: true
+        - label: No secrets, private user data, or Vault contents are included.
+          required: true
